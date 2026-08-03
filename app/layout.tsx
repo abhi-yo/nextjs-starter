@@ -1,15 +1,7 @@
-import { Geist, Geist_Mono, DM_Sans } from "next/font/google"
-
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
-
-const dmSans = DM_Sans({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-})
+import Providers from "@/app/providers"
+import Footer from "@/components/layout/Footer"
+import Header from "@/components/layout/Header"
 
 export default function RootLayout({
   children,
@@ -17,13 +9,22 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", dmSans.variable)}
-    >
+    <html lang="en" suppressHydrationWarning className="antialiased">
+      <head>
+        <title>Starter — Next.js foundation</title>
+        <meta
+          name="description"
+          content="A calm, capable starting point for your next app."
+        />
+      </head>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <Providers>
+          <Header />
+          <div className="flex min-h-[calc(100svh-3rem)] flex-col">
+            {children}
+          </div>
+          <Footer />
+        </Providers>
       </body>
     </html>
   )
